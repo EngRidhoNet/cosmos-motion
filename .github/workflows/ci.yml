@@ -17,8 +17,11 @@ jobs:
           cache: "npm"
       - run: npm ci
       - run: npm run typecheck
+      - run: |
+          for film in films/*.json; do node scripts/film.mjs check "$(basename "$film" .json)"; done
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
+      - run: python3 cli/cosmos.py verify templates/seeds-of-stars
       - run: python3 cli/cosmos.py verify templates/nikolai-vavilov
       - run: python3 cli/cosmos.py verify templates/michael-faraday

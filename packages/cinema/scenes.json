@@ -1,0 +1,23 @@
+{
+  "nebula": { "about": "Gliding through a glowing cloud of gas around a newborn star", "for": "origins, birth, chemistry, big questions", "mood": "wonder", "options": { "look": "look" } },
+  "galaxy": { "about": "A spiral galaxy turning beneath the camera", "for": "scale, time, the universe", "mood": "wonder", "options": {} },
+  "stars": { "about": "A quiet field of stars", "for": "a backdrop for a number, quote or timeline", "mood": "wonder", "options": { "look": "look" } },
+  "sun": { "about": "The boiling surface and corona of a star", "for": "energy, heat, fusion", "mood": "epic", "options": { "look": "look" } },
+  "planet": { "about": "Approaching another world", "for": "astronomy, exploration", "mood": "wonder", "options": { "kind": ["mars", "gas", "ice", "lava", "moon"], "rings": "boolean" } },
+  "blackhole": { "about": "A black hole bending the light of its own disc", "for": "gravity, physics, the unknown", "mood": "epic", "options": { "look": "look" } },
+  "sunrise": { "about": "Orbital sunrise over Earth; made to carry a title", "for": "openings, Earth, humanity", "mood": "epic", "options": {} },
+  "globe": { "about": "Glowing routes between real places on the turning Earth", "for": "journeys, trade, history, networks", "mood": "travel", "options": { "places": "places", "chain": "boolean" }, "required": ["places"] },
+  "ocean": { "about": "Open sea with rolling swell under a living sky", "for": "voyages, climate, nature, solitude", "mood": "wonder", "options": { "time": "time", "boat": "boolean" } },
+  "mountains": { "about": "Ridges fading into mist", "for": "landscapes, ancient history, journeys", "mood": "tender", "options": { "time": "time", "people": "boolean" } },
+  "city": { "about": "A skyline mirrored in water, windows lighting up", "for": "modern life, technology, economics", "mood": "hope", "options": { "time": "time" } },
+  "cells": { "about": "Living cells drifting under a microscope", "for": "biology, medicine, health", "mood": "wonder", "options": { "look": "look" } },
+  "dna": { "about": "A turning double helix", "for": "genetics, evolution, heritage", "mood": "wonder", "options": { "look": "look" } },
+  "network": { "about": "A living web of nodes with pulses of light", "for": "the brain, AI, the internet, society", "mood": "travel", "options": { "look": "look" } },
+  "photo": { "about": "Your own picture with a slow camera move and film grade", "for": "anything: people, archives, products, places", "mood": "tender", "options": { "src": "file", "focus": "point", "fit": ["cover", "whole"], "grade": ["film", "archive", "none"] }, "required": ["src"] },
+  "clip": { "about": "Your own footage in the same grade", "for": "anything you have filmed", "mood": "tender", "options": { "src": "file", "startAt": "number", "grade": ["film", "archive", "none"] }, "required": ["src"] },
+  "wheat": { "about": "A lone figure in a wheat field at sunset", "for": "farming, hope, a protagonist", "mood": "tender", "options": {} },
+  "sprout": { "about": "A seed germinating and breaking the soil", "for": "growth, beginnings, renewal", "mood": "hope", "options": {} },
+  "stargazers": { "about": "An adult and a child under the Milky Way", "for": "endings, legacy, the future", "mood": "hope", "options": {} },
+  "siege": { "about": "A snowbound city with searchlights and one lit window", "for": "war, winter, endurance", "mood": "tension", "options": {} },
+  "vault": { "about": "A keeper by candlelight among shelves of specimens", "for": "scholars, archives, sacrifice", "mood": "tender", "options": {} }
+}

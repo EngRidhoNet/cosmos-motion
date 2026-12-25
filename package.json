@@ -1,7 +1,7 @@
 {
   "name": "cosmos-motion",
   "version": "0.1.0",
-  "description": "Open-Source Science Documentary Video Engine (Remotion + Three.js + D3-Geo + OpenStreetMap + CLI) inspired by Cosmos: A Spacetime Odyssey.",
+  "description": "Open-Source Science Documentary Video Engine (Remotion + WebGL2 shaders + D3-Geo + OpenStreetMap + CLI) inspired by Cosmos: A Spacetime Odyssey.",
   "main": "dist/packages/index.js",
   "types": "dist/packages/index.d.ts",
   "bin": {
@@ -23,7 +23,11 @@
     "build:lib": "tsc -p tsconfig.json",
     "build": "remotion bundle src/index.ts",
     "prepublishOnly": "npm run build:lib",
-    "render:demo": "remotion render src/index.ts DemoDocumentary out/demo.mp4 --codec=h264 --crf=18 --gl=angle",
+    "film": "node scripts/film.mjs",
+    "render:film": "node scripts/render-film.mjs SeedsOfStars out/seeds-of-stars.mp4",
+    "render:film:en": "node scripts/render-film.mjs SeedsOfStarsEN out/seeds-of-stars-en.mp4",
+    "render:demo": "node scripts/render-film.mjs DemoDocumentary out/demo.mp4",
+    "score": "python3 scripts/compose_score.py public/audio/seeds-of-stars.m4a",
     "render:charsheet": "remotion still src/index.ts CharacterReferenceSheet out/character-sheet.png --gl=angle"
   },
   "repository": {
@@ -38,7 +42,8 @@
     "cosmos",
     "science-documentary",
     "remotion",
-    "threejs",
+    "webgl",
+    "glsl",
     "d3-geo",
     "openstreetmap",
     "ai-video",
@@ -49,17 +54,16 @@
   "dependencies": {
     "@remotion/cli": "^4.0.543",
     "@remotion/google-fonts": "^4.0.543",
+    "@remotion/media": "^4.0.544",
     "@remotion/media-utils": "^4.0.543",
     "@types/d3-geo": "^3.1.1",
     "@types/react": "^18.3.1",
     "@types/react-dom": "^18.3.1",
-    "@types/three": "^0.187.0",
     "@types/topojson-client": "^3.1.5",
     "d3-geo": "^3.1.2",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
     "remotion": "^4.0.543",
-    "three": "^0.187.0",
     "topojson-client": "^3.1.0",
     "typescript": "^5.7.3",
     "world-atlas": "^2.0.2"

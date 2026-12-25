@@ -1,5 +1,5 @@
 import React from "react";
-import { interpolate, useCurrentFrame } from "remotion";
+import { interpolate, useCurrentFrame, useVideoConfig } from "remotion";
 
 const INK = "#0a0908";
 
@@ -58,6 +58,7 @@ export const SlippyTileMap: React.FC<{
   borderColor = "#FFD60A",
 }) => {
   const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
   const satBlend = interpolate(frame, [15, 70], [0.25, 0.55], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
@@ -122,14 +123,16 @@ export const SlippyTileMap: React.FC<{
           const x = rawX * scaleX;
           const y = rawY * scaleY;
           const col = m.color || "#FFD60A";
-          const radarR = 20 + ((frame * 1.5 + idx * 12) % 45);
+          // invisible at both ends of its cycle, so the ring never pops
+          const ping = (frame / fps + idx * 0.27) % 1;
           return (
             <g key={idx} transform={`translate(${x}, ${y})`}>
               {m.pulse && (
                 <circle
                   cx="0"
                   cy="0"
-                  r={radarR}
+                  r={20 + 45 * ping}
+                  opacity={Math.sin(Math.PI * ping) ** 2}
                   fill="none"
                   stroke="#ff4d5e"
                   strokeWidth="3.5"

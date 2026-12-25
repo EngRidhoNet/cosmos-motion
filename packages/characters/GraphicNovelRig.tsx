@@ -1,5 +1,5 @@
 import React from "react";
-import { useCurrentFrame } from "remotion";
+import { useCurrentFrame, useVideoConfig } from "remotion";
 import {
   ActorProp,
   CHARACTER_PRESETS,
@@ -42,7 +42,8 @@ export const HistoricalHead: React.FC<{
   emotion: EmotionState;
   gazeX: number;
   gazeY: number;
-  isBlinking: boolean;
+  /** 0 = open, 1 = closed. */
+  blink: number;
   viseme?: string;
   rimLight?: string;
 }> = ({
@@ -51,7 +52,7 @@ export const HistoricalHead: React.FC<{
   emotion,
   gazeX,
   gazeY,
-  isBlinking,
+  blink,
   viseme = "-",
   rimLight,
 }) => {
@@ -108,10 +109,10 @@ export const HistoricalHead: React.FC<{
           strokeWidth="4"
         />
         <g transform="translate(22, -80)">
-          {isBlinking ? (
+          {blink > 0.88 ? (
             <path d="M -10 2 L 10 2" stroke={INK} strokeWidth="4.5" strokeLinecap="round" />
           ) : (
-            <g>
+            <g transform={`scale(1, ${1 - 0.9 * blink})`}>
               <path d="M -10 -7 L 10 0 L -8 7 Z" fill="#fbf8f1" stroke={INK} strokeWidth="3.5" />
               <ellipse cx="4" cy="0" rx="4" ry="5.5" fill={S.iris} />
               <ellipse cx="5" cy="0" rx="2.2" ry="3.2" fill={INK} />
@@ -210,10 +211,10 @@ export const HistoricalHead: React.FC<{
       <g transform={`translate(${turnShift}, 0)`}>
         {[-21, 21].map((ex, idx) => (
           <g key={idx} transform={`translate(${ex}, -80)`}>
-            {isBlinking ? (
+            {blink > 0.88 ? (
               <path d="M -14 2 Q 0 8 14 2" fill="none" stroke={INK} strokeWidth="4.5" strokeLinecap="round" />
             ) : (
-              <g>
+              <g transform={`scale(1, ${1 - 0.9 * blink})`}>
                 <path d="M -14 2 Q 0 -11 14 2 Q 0 11 -14 2 Z" fill="#fbf8f1" stroke={INK} strokeWidth="3.5" />
                 <circle cx={gazeX * 4.5} cy={gazeY * 2.5} r="5.8" fill={S.iris} />
                 <circle cx={gazeX * 4.5} cy={gazeY * 2.5} r="3.0" fill={INK} />
@@ -365,8 +366,9 @@ export const HistoricalActor: React.FC<{
   const walkBob = walkSpeed > 0 ? Math.abs(Math.sin(walkPhase)) * 6.5 : 0;
   const legSwing = walkSpeed > 0 ? Math.sin(walkPhase) * 22 : 0;
 
-  const blinkMod = (frame + S.id.length * 17) % 96;
-  const isBlinking = blinkMod >= 90 && blinkMod <= 94;
+  const { fps } = useVideoConfig();
+  const blinkAt = (frame / fps + S.id.length * 0.57) % 3.4;
+  const blink = blinkAt < 0.32 ? Math.sin((blinkAt / 0.32) * Math.PI) ** 2 : 0;
   const currentViseme = speaking && frame < visemes.length ? visemes[frame] : "-";
 
   const safeShR = Math.min(4, shR);
@@ -504,7 +506,7 @@ export const HistoricalActor: React.FC<{
             emotion={emotion}
             gazeX={gazeX + Math.sin(frame * 0.04) * 0.08}
             gazeY={gazeY}
-            isBlinking={isBlinking}
+            blink={blink}
             viseme={currentViseme}
             rimLight={rimLight}
           />

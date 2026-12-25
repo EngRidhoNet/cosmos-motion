@@ -1,6 +1,6 @@
 import React from "react";
-import { AbsoluteFill, interpolate, useCurrentFrame } from "remotion";
-import { CaptionStamp, CinemaCam, FilmLook, SourceBadge } from "@cosmos-motion/core";
+import { AbsoluteFill, Easing, interpolate, useCurrentFrame } from "remotion";
+import { CaptionStamp, CinemaCam, FilmLook, SourceBadge } from "../core";
 
 export const DataTimelineShot: React.FC<{
   title: string;
@@ -29,11 +29,12 @@ export const DataTimelineShot: React.FC<{
   const val = Math.round(
     interpolate(frame, [0, Math.max(20, durationInFrames - 25)], [startValue, endValue], {
       extrapolateRight: "clamp",
+      easing: Easing.bezier(0.3, 0, 0.15, 1),
     }),
   );
 
   return (
-    <AbsoluteFill style={{ backgroundColor: "#080e18", overflow: "hidden" }}>
+    <AbsoluteFill style={{ backgroundColor: "#080e18", overflow: "hidden", fontFamily: "sans-serif" }}>
       <CaptionStamp title={title} subtitle={subtitle} accent={accent} />
       <SourceBadge category="SUMBER ILMIAH" source={citation} />
 
@@ -60,7 +61,7 @@ export const DataTimelineShot: React.FC<{
               color: accent,
               fontSize: 96,
               fontWeight: 900,
-              fontFamily: "serif",
+              fontVariantNumeric: "tabular-nums",
               marginTop: 18,
               lineHeight: 1.05,
             }}

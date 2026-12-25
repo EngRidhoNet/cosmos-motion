@@ -6,6 +6,8 @@ out/
 *.mov
 *.wav
 *.mp3
+# your own songs, cut to a film
+*.track.m4a
 !templates/**/*.json
 __pycache__/
 *.pyc

@@ -1,0 +1,66 @@
+{
+  "title": ["PELAUT", "BINTANG"],
+  "tagline": "Untuk para pelaut yang membaca langit, dan semua yang masih berani berangkat.",
+  "language": "id",
+  "music": { "src": "music/the-pale-blue-bot.mp3", "peak": 65 },
+  "scenes": [
+    {
+      "scene": "ocean",
+      "options": { "time": "night" },
+      "say": ["Ribuan tahun sebelum ada peta,", "manusia sudah menatap laut dan bertanya:", "apa yang ada di balik cakrawala?"]
+    },
+    {
+      "scene": "sunrise",
+      "title": true,
+      "say": "Jawabannya menunggu di samudra terbesar di Bumi."
+    },
+    {
+      "scene": "ocean",
+      "options": { "time": "dawn", "boat": true },
+      "say": ["Sekitar lima ribu tahun lalu, leluhur bangsa Austronesia", "mulai berlayar dari Taiwan."],
+      "sources": ["abvd"]
+    },
+    {
+      "scene": "globe",
+      "options": {
+        "chain": true,
+        "places": [
+          { "name": "Taiwan", "lon": 121, "lat": 23.7 },
+          { "name": "Filipina", "lon": 121, "lat": 13 },
+          { "name": "Nusantara", "lon": 114, "lat": -2 },
+          { "name": "Tonga", "lon": -175, "lat": -21 },
+          { "name": "Rapa Nui", "lon": -109.4, "lat": -27.1, "note": "± 1200 M" }
+        ]
+      },
+      "say": ["Dari pulau ke pulau, dari generasi ke generasi,", "mereka menyeberangi hampir separuh dunia."],
+      "sources": ["abvd", "wiki"]
+    },
+    {
+      "scene": "stars",
+      "options": { "look": "ice" },
+      "show": { "quote": { "text": "Tanpa kompas.\nTanpa peta.\nHanya bintang, ombak, dan ingatan." } }
+    },
+    {
+      "scene": "mountains",
+      "options": { "time": "dawn", "people": true },
+      "say": ["Sekitar 1.200 tahun lalu, sekelompok kecil", "bahkan menetap di Madagaskar."],
+      "sources": ["cox"]
+    },
+    {
+      "scene": "dna",
+      "options": { "look": "gold" },
+      "show": { "number": { "value": 30, "prefix": "± ", "caption": "perempuan pendiri, sebagian besar keturunan Indonesia" } },
+      "say": "Jejak mereka masih tersimpan di dalam darah.",
+      "sources": ["cox"]
+    },
+    {
+      "scene": "stargazers",
+      "say": ["Kita adalah anak cucu para pemberani", "yang memilih berangkat."]
+    }
+  ],
+  "sources": [
+    { "id": "abvd", "title": "Austronesian Basic Vocabulary Database", "detail": "Max Planck Institute: asal-usul rumpun bahasa Austronesia", "url": "https://abvd.eva.mpg.de/austronesian/research.php" },
+    { "id": "wiki", "title": "Wikipedia", "detail": "Austronesian peoples", "url": "https://en.wikipedia.org/wiki/Austronesian_peoples" },
+    { "id": "cox", "title": "Cox dkk. (2012)", "detail": "A small cohort of Island Southeast Asian women founded Madagascar", "url": "https://pubmed.ncbi.nlm.nih.gov/22438500/" }
+  ]
+}

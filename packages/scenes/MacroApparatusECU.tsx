@@ -1,6 +1,6 @@
 import React from "react";
 import { AbsoluteFill, interpolate, useCurrentFrame } from "remotion";
-import { CaptionStamp, CinemaCam, FilmLook, SourceBadge } from "@cosmos-motion/core";
+import { CaptionStamp, CinemaCam, FilmLook, SourceBadge } from "../core";
 
 export interface MacroSpecimenItem {
   title: string;
@@ -95,7 +95,7 @@ export const MacroApparatusECU: React.FC<{
                   </div>
                 )}
                 <div style={{ position: "absolute", bottom: 16, left: 18, right: 18 }}>
-                  <div style={{ color: col, fontSize: 23, fontWeight: 900, fontFamily: "serif" }}>
+                  <div style={{ color: col, fontSize: 23, fontWeight: 900, fontFamily: "sans-serif" }}>
                     {item.title}
                   </div>
                   <div style={{ color: "#ffffff", fontSize: 15, fontWeight: 700, fontStyle: "italic", marginTop: 2 }}>

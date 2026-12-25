@@ -1,0 +1,55 @@
+{
+  "sources": [
+    {
+      "id": "chandra-elements",
+      "category": "SUMBER ILMIAH",
+      "title": "Chandra X-ray Center",
+      "citation": "Chemistry and the Universe: carbon and oxygen are made inside stars",
+      "url": "https://chandra.si.edu/chemistry/"
+    },
+    {
+      "id": "nasa-blue-marble",
+      "category": "CITRA BUMI",
+      "title": "NASA Visible Earth",
+      "citation": "Blue Marble",
+      "url": "https://visibleearth.nasa.gov/",
+      "license": "Public Domain"
+    },
+    {
+      "id": "kean-2022",
+      "category": "SUMBER ILMIAH",
+      "title": "Science History Institute",
+      "citation": "Kean, S. (2022) The Tragedy of the World's First Seed Bank. 115 expeditions to 64 countries; staff starved among rice, potatoes and peanuts",
+      "url": "https://www.sciencehistory.org/stories/magazine/the-tragedy-of-the-worlds-first-seed-bank"
+    },
+    {
+      "id": "wikipedia-vavilov",
+      "category": "SUMBER ILMIAH",
+      "title": "Wikipedia: Nikolai Vavilov",
+      "citation": "250,000 samples of seeds, roots and fruits in the then world's largest seed bank; died 26 January 1943",
+      "url": "https://en.wikipedia.org/wiki/Nikolai_Vavilov",
+      "license": "CC BY-SA"
+    },
+    {
+      "id": "encyclopedia-vavilov",
+      "category": "SUMBER ILMIAH",
+      "title": "Encyclopedia.com",
+      "citation": "Vavilov, Nikolay Ivanovich: expedition chronology 1924-1933",
+      "url": "https://www.encyclopedia.com/science/dictionaries-thesauruses-pictures-and-press-releases/vavilov-nikolay-ivanovich"
+    },
+    {
+      "id": "dawn-collection",
+      "category": "SUMBER ILMIAH",
+      "title": "Dawn",
+      "citation": "Soviets kept seed bank going in starvation: the collection was almost completely preserved",
+      "url": "https://www.dawn.com/news/60014/soviets-kept-seed-bank-going-in-starvation"
+    },
+    {
+      "id": "parkin-2024",
+      "category": "SUMBER ILMIAH",
+      "title": "Simon Parkin (2024)",
+      "citation": "The Forbidden Garden of Leningrad (Scribner, 2024)",
+      "license": "Book Citation"
+    }
+  ]
+}

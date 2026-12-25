@@ -201,20 +201,20 @@ export const DemoDocumentary: React.FC = () => {
 
   return (
     <AbsoluteFill style={{ backgroundColor: "#07090d" }}>
-      <Sequence from={0} durationInFrames={135}>
-        <SmoothShotWrapper durationInFrames={135}>
+      <Sequence from={0} durationInFrames={150}>
+        <SmoothShotWrapper durationInFrames={150} fadeFrames={1}>
           <Scene01EarthHero />
         </SmoothShotWrapper>
       </Sequence>
 
-      <Sequence from={130} durationInFrames={115}>
-        <SmoothShotWrapper durationInFrames={115}>
+      <Sequence from={130} durationInFrames={130}>
+        <SmoothShotWrapper durationInFrames={130}>
           <Scene02WorldMap />
         </SmoothShotWrapper>
       </Sequence>
 
-      <Sequence from={240} durationInFrames={105}>
-        <SmoothShotWrapper durationInFrames={105}>
+      <Sequence from={240} durationInFrames={120}>
+        <SmoothShotWrapper durationInFrames={120}>
           <DataTimelineShot
             title="KOLEKSI BANK BENIH VAVILOV"
             subtitle="DATA INVENTARIS INSTITUT VIR (1940)"
