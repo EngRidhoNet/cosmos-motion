@@ -1,0 +1,33 @@
+{
+  "title": ["SCENE", "CATALOGUE"],
+  "tagline": "Every scene a film script can use.",
+  "language": "en",
+  "music": false,
+  "scenes": [
+    { "scene": "nebula", "options": { "look": "violet" }, "say": "nebula" },
+    { "scene": "galaxy", "say": "galaxy" },
+    { "scene": "sun", "say": "sun" },
+    { "scene": "planet", "options": { "kind": "gas", "rings": true }, "say": "planet: gas, with rings" },
+    { "scene": "planet", "options": { "kind": "mars" }, "say": "planet: mars" },
+    { "scene": "planet", "options": { "kind": "lava" }, "say": "planet: lava" },
+    { "scene": "planet", "options": { "kind": "ice" }, "say": "planet: ice" },
+    { "scene": "planet", "options": { "kind": "moon" }, "say": "planet: moon" },
+    { "scene": "blackhole", "say": "blackhole" },
+    { "scene": "sunrise", "say": "sunrise" },
+    { "scene": "globe", "options": { "places": [ { "name": "Venice", "lon": 12.3, "lat": 45.4 }, { "name": "Samarkand", "lon": 67, "lat": 39.6 }, { "name": "Beijing", "lon": 116.4, "lat": 39.9 } ], "chain": true }, "say": "globe" },
+    { "scene": "ocean", "options": { "time": "dusk", "boat": true }, "say": "ocean: dusk, with boat" },
+    { "scene": "ocean", "options": { "time": "storm" }, "say": "ocean: storm" },
+    { "scene": "mountains", "options": { "time": "dawn", "people": true }, "say": "mountains: dawn, with people" },
+    { "scene": "mountains", "options": { "time": "night" }, "say": "mountains: night" },
+    { "scene": "city", "options": { "time": "dusk" }, "say": "city: dusk" },
+    { "scene": "cells", "say": "cells" },
+    { "scene": "dna", "say": "dna" },
+    { "scene": "network", "say": "network" },
+    { "scene": "photo", "options": { "src": "assets/earth/nasa_blue_marble_2048.jpg", "fit": "whole" }, "say": "photo: your own picture" },
+    { "scene": "wheat", "say": "wheat" },
+    { "scene": "sprout", "say": "sprout" },
+    { "scene": "siege", "say": "siege" },
+    { "scene": "vault", "say": "vault" },
+    { "scene": "stargazers", "say": "stargazers" }
+  ]
+}

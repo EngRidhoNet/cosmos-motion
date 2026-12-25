@@ -1,4 +1,11 @@
 import React from "react";
+import { loadFont } from "@remotion/google-fonts/PlusJakartaSans";
+
+const { fontFamily: jakarta } = loadFont("normal", {
+  weights: ["600", "700", "800"],
+  subsets: ["latin"],
+});
+const FONT = `${jakarta}, sans-serif`;
 
 export interface SourceEntry {
   id: string;
@@ -27,6 +34,7 @@ export const SourceBadge: React.FC<{
       borderRadius: 6,
       zIndex: 62,
       pointerEvents: "none",
+      fontFamily: FONT,
       maxWidth: 976,
       boxShadow: "0 8px 20px rgba(0, 0, 0, 0.65)",
     }}
@@ -73,6 +81,7 @@ export const ReferenceEndCard: React.FC<{
       padding: "16px 22px",
       zIndex: 62,
       color: "#f8fafc",
+      fontFamily: FONT,
       boxShadow: "0 18px 42px rgba(0,0,0,0.88)",
     }}
   >
@@ -83,7 +92,6 @@ export const ReferenceEndCard: React.FC<{
         fontWeight: 900,
         letterSpacing: 1.8,
         marginBottom: 8,
-        fontFamily: "serif",
       }}
     >
       {title}

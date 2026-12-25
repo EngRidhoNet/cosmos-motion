@@ -1,0 +1,13 @@
+{
+  "acts": [
+    { "id": "S1", "title": "Ashes of old stars", "template": "Nebula", "durationSec": 11.6, "sourceIds": ["chandra-elements"] },
+    { "id": "S2", "title": "Adrift in the galaxy", "template": "Galaxy", "durationSec": 10, "sourceIds": ["chandra-elements"] },
+    { "id": "S3", "title": "Sunrise and title", "template": "EarthSunrise", "durationSec": 14, "sourceIds": ["nasa-blue-marble"] },
+    { "id": "S4", "title": "Vavilov's dream", "template": "WheatField", "durationSec": 12.4, "sourceIds": ["kean-2022"] },
+    { "id": "S5", "title": "Sixty-four countries", "template": "ExpeditionGlobe", "durationSec": 13.4, "sourceIds": ["kean-2022", "wikipedia-vavilov", "encyclopedia-vavilov", "nasa-blue-marble"] },
+    { "id": "S6", "title": "Leningrad under siege", "template": "SiegeNight", "durationSec": 10.4, "sourceIds": ["kean-2022", "parkin-2024"] },
+    { "id": "S7", "title": "The keepers", "template": "SeedVault", "durationSec": 13.8, "sourceIds": ["kean-2022", "parkin-2024"] },
+    { "id": "S8", "title": "Germination", "template": "Germination", "durationSec": 12.2, "sourceIds": ["dawn-collection"] },
+    { "id": "S9", "title": "Under the Milky Way", "template": "FieldOfStars", "durationSec": 22.6, "sourceIds": ["chandra-elements"] }
+  ]
+}

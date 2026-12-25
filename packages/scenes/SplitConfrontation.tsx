@@ -8,13 +8,13 @@ import {
   LightShafts,
   SourceBadge,
   gesture,
-} from "@cosmos-motion/core";
+} from "../core";
 import {
   ActorProp,
   CHARACTER_PRESETS,
   HistoricalActor,
   HistoricalCharacterSpec,
-} from "@cosmos-motion/characters";
+} from "../characters";
 
 export const SplitConfrontation: React.FC<{
   title: string;
@@ -44,7 +44,7 @@ export const SplitConfrontation: React.FC<{
   const rightArm = gesture(frame, [0, 35, 80, durationInFrames], [-45, -72, -55, -68]);
 
   return (
-    <AbsoluteFill style={{ backgroundColor: "#14090c", overflow: "hidden" }}>
+    <AbsoluteFill style={{ backgroundColor: "#14090c", overflow: "hidden", fontFamily: "sans-serif" }}>
       <CaptionStamp title={title} subtitle={subtitle} accent="#e63946" />
       <SourceBadge category="ARSIP SEJARAH" source={citation} />
 

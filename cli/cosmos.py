@@ -2,6 +2,7 @@
 """
 CosmosMotion CLI — Open-Source Science Documentary Engine
 Usage:
+  python3 cli/cosmos.py film <scenes|new|check|preview|score|sound|make> [film]
   python3 cli/cosmos.py init <project_name>
   python3 cli/cosmos.py fetch <project_dir>
   python3 cli/cosmos.py align <audio.mp3> --out captions.json
@@ -37,14 +38,7 @@ def cmd_init(args):
         "language": "id",
         "subtitleStyle": "treemation",
     }
-    characters_data = [
-        {
-            "id": "narrator_scientist",
-            "name": "Nikolai Vavilov",
-            "era": "1887–1943",
-            "preset": "nikolai_vavilov",
-        }
-    ]
+    characters_data = []  # add your own cast; see skills/cosmos-motion/references
     storyboard_data = {
         "acts": [
             {
@@ -91,6 +85,10 @@ def cmd_init(args):
 
     print(f"[cosmos] Initialized new documentary project at '{target}/'")
     print(f"  Next: python3 cli/cosmos.py verify {target}")
+
+
+def cmd_film(args):
+    sys.exit(subprocess.run(["node", "scripts/film.mjs", *args.rest]).returncode)
 
 
 def cmd_verify(args):
@@ -149,6 +147,10 @@ def cmd_align(args):
 def cmd_render(args):
     out_path = args.out or f"out/{args.composition}.mp4"
     os.makedirs(os.path.dirname(out_path) or ".", exist_ok=True)
+    if Path("scripts/render-film.mjs").exists():
+        # Repository checkout: render in parallel segments.
+        subprocess.run(["node", "scripts/render-film.mjs", args.composition, out_path], check=True)
+        return
     cmd = [
         "npx",
         "remotion",
@@ -172,6 +174,10 @@ def main():
     p_init.add_argument("--title", help="Documentary title")
     p_init.set_defaults(func=cmd_init)
 
+    p_film = sub.add_parser("film", help="Make any film from films/<name>.json (same as npm run film --)")
+    p_film.add_argument("rest", nargs=argparse.REMAINDER)
+    p_film.set_defaults(func=cmd_film)
+
     p_verify = sub.add_parser("verify", help="Verify sources.json & storyboard.json citations")
     p_verify.add_argument("project_dir", help="Project directory containing sources.json")
     p_verify.set_defaults(func=cmd_verify)
@@ -187,7 +193,7 @@ def main():
     p_align.set_defaults(func=cmd_align)
 
     p_render = sub.add_parser("render", help="Render Remotion composition to MP4")
-    p_render.add_argument("composition", default="DemoDocumentary", nargs="?")
+    p_render.add_argument("composition", default="SeedsOfStars", nargs="?")
     p_render.add_argument("--out", help="Output MP4 path")
     p_render.set_defaults(func=cmd_render)
 

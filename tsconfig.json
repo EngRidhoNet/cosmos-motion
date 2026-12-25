@@ -13,6 +13,7 @@
     "outDir": "dist",
     "baseUrl": ".",
     "paths": {
+      "@cosmos-motion/cinema": ["packages/cinema/index.ts"],
       "@cosmos-motion/core": ["packages/core/index.ts"],
       "@cosmos-motion/characters": ["packages/characters/index.ts"],
       "@cosmos-motion/geo-space": ["packages/geo-space/index.ts"],

@@ -61,17 +61,7 @@ function cmdInit(rest) {
 
   fs.writeFileSync(
     path.join(target, "characters.json"),
-    JSON.stringify(
-      [
-        {
-          id: "narrator_scientist",
-          name: "Nikolai Vavilov",
-          preset: "nikolai_vavilov",
-        },
-      ],
-      null,
-      2,
-    ) + "\n",
+    "[]\n",
   );
 
   fs.writeFileSync(

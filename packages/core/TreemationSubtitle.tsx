@@ -24,17 +24,18 @@ export interface TreemationCaption {
 const clamp = (v: number, lo = 0, hi = 1) => Math.max(lo, Math.min(hi, v));
 const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
 
-const backOut = (x: number): number => {
-  const c1 = 1.70158;
-  const c3 = c1 + 1;
-  return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2);
+const smooth = (x: number): number => {
+  const k = clamp(x);
+  return k * k * k * (k * (k * 6 - 15) + 10);
 };
 
-const bump = (dt: number, rise: number, fall: number): number => {
-  if (dt < 0) return 0;
-  if (dt < rise) return dt / rise;
-  if (dt < rise + fall) return 1 - (dt - rise) / fall;
-  return 0;
+/** Eases up when a word starts and back down when it ends. */
+const emphasis = (t: number, start: number, end: number): number =>
+  smooth((t - start + 0.06) / 0.22) * (1 - smooth((t - end + 0.06) / 0.28));
+
+const mixHex = (a: string, b: string, k: number): string => {
+  const p = (h: string, i: number) => parseInt(h.slice(1 + i * 2, 3 + i * 2), 16);
+  return `rgb(${[0, 1, 2].map((i) => Math.round(lerp(p(a, i), p(b, i), k))).join(",")})`;
 };
 
 export const TreemationSubtitle: React.FC<{
@@ -67,14 +68,9 @@ export const TreemationSubtitle: React.FC<{
       ? activeCap.words
       : [{ display: activeCap.text, start: activeCap.start, end: activeCap.end }];
 
-  let activeIdx = 0;
-  ws.forEach((w, i) => {
-    if (t >= w.start - 0.03) activeIdx = i;
-  });
-
   const tail = /[?!]$/.test(activeCap.text) ? activeCap.text.slice(-1) : "";
-  const k = clamp((t - (activeCap.start - 0.02)) / 0.14, 0, 1);
-  const popScale = lerp(0.78, 1, backOut(k));
+  const enter = smooth((t - (activeCap.start - 0.02)) / 0.32);
+  const leave = 1 - smooth((t - (activeCap.end - 0.2)) / 0.2);
   const fontSize = activeCap.text.length > 18 ? 82 : 98;
 
   return (
@@ -95,19 +91,14 @@ export const TreemationSubtitle: React.FC<{
           WebkitTextStroke: `16px ${strokeColor}`,
           paintOrder: "stroke fill",
           textShadow: "0 10px 0 rgba(5, 8, 35, 0.55)",
-          transform: `scale(${popScale})`,
-          transformOrigin: "center center",
+          opacity: enter * leave,
+          transform: `translateY(${lerp(18, 0, enter)}px)`,
         }}
       >
         {ws.map((w, i) => {
-          const on = i === activeIdx;
-          const sc = on ? lerp(1, 1.12, bump(t - w.start, 0.07, 0.25)) : 1;
-          const col =
-            activeCap!.highlight || on
-              ? accentColor
-              : t >= w.start - 0.03
-                ? "#FFFFFF"
-                : "rgba(255, 255, 255, 0.92)";
+          const on = emphasis(t, w.start, w.end);
+          const sc = 1 + 0.05 * on;
+          const col = activeCap!.highlight ? accentColor : mixHex("#FFFFFF", accentColor, on);
           const cleanWord =
             i === ws.length - 1 && tail && !w.display.endsWith(tail)
               ? `${w.display}${tail}`
@@ -119,7 +110,7 @@ export const TreemationSubtitle: React.FC<{
               style={{
                 display: "inline-block",
                 color: col,
-                transform: `scale(${sc.toFixed(3)})`,
+                transform: `scale(${sc})`,
                 margin: "0 12px",
               }}
             >

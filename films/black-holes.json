@@ -1,0 +1,31 @@
+{
+  "title": ["WHERE LIGHT", "ENDS"],
+  "tagline": "For everyone who ever trusted an idea before they could see it.",
+  "language": "en",
+  "music": { "src": "music/the-pale-blue-bot.mp3", "peak": 65 },
+  "scenes": [
+    { "scene": "sun", "say": ["Every star is a balance", "between fire pushing out and gravity pulling in."] },
+    { "scene": "blackhole", "title": true, "say": "Sometimes, gravity wins." },
+    {
+      "scene": "stars",
+      "options": { "look": "violet" },
+      "show": {
+        "years": [
+          { "year": "1783", "text": "John Michell imagines a star so heavy that light cannot leave" },
+          { "year": "1915", "text": "Karl Schwarzschild solves Einstein's equations on the Eastern Front" },
+          { "year": "1967", "text": "John Wheeler makes the name \"black hole\" stick" }
+        ]
+      },
+      "sources": ["mpg", "arxiv"]
+    },
+    { "scene": "network", "options": { "look": "ice" }, "say": ["Then more than 200 people joined eight observatories", "into one telescope the size of a planet."], "sources": ["nsf"] },
+    { "scene": "galaxy", "show": { "number": { "value": 55, "suffix": " million", "caption": "light-years to the heart of galaxy M87" } }, "sources": ["nsf"] },
+    { "scene": "blackhole", "options": { "look": "gold" }, "say": ["On 10 April 2019, we saw it:", "a ring of light around a perfect darkness."], "sources": ["nsf"] },
+    { "scene": "stargazers", "say": ["An idea two centuries old,", "finally met by human eyes."] }
+  ],
+  "sources": [
+    { "id": "mpg", "title": "Max Planck Society", "detail": "Das Geheimnis der dunklen Körper", "url": "https://www.mpg.de/11208542/geschichte-schwarze-loecher" },
+    { "id": "arxiv", "title": "arXiv:0711.2279", "detail": "Developments in Black Hole Research", "url": "https://arxiv.org/pdf/0711.2279" },
+    { "id": "nsf", "title": "U.S. National Science Foundation", "detail": "Astronomers capture first image of a black hole (2019)", "url": "https://www.nsf.gov/news/astronomers-capture-first-image-black-hole" }
+  ]
+}

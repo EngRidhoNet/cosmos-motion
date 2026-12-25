@@ -7,19 +7,26 @@ const { fontFamily: jakarta } = loadFont("normal", {
   subsets: ["latin"],
 });
 
+/**
+ * Cross-dissolve wrapper. The incoming shot fades in over the outgoing one,
+ * which stays opaque, so overlapping shots never dip through black. Pass
+ * `fadeOut` only for a shot that ends on nothing.
+ */
 export const SmoothShotWrapper: React.FC<{
   durationInFrames: number;
+  fadeFrames?: number;
+  fadeOut?: boolean;
   children: React.ReactNode;
-}> = ({ durationInFrames, children }) => {
+}> = ({ durationInFrames, fadeFrames = 15, fadeOut: hasFadeOut = false, children }) => {
   const frame = useCurrentFrame();
-  const fadeIn = interpolate(frame, [0, 8], [0, 1], {
+  const fadeIn = interpolate(frame, [0, fadeFrames], [0, 1], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
   });
   const fadeOut = interpolate(
     frame,
-    [Math.max(9, durationInFrames - 8), durationInFrames],
-    [1, 0],
+    [Math.max(fadeFrames + 1, durationInFrames - fadeFrames), durationInFrames],
+    [1, hasFadeOut ? 0 : 1],
     { extrapolateLeft: "clamp", extrapolateRight: "clamp" },
   );
   const rawOpacity = Math.min(fadeIn, fadeOut);
@@ -139,9 +146,9 @@ export const CaptionStamp: React.FC<{
       style={{
         color: accent,
         fontSize: 18,
-        fontWeight: 900,
+        fontWeight: 800,
         letterSpacing: 2.2,
-        fontFamily: "serif",
+        fontFamily: `${jakarta}, sans-serif`,
       }}
     >
       {title}
@@ -152,6 +159,7 @@ export const CaptionStamp: React.FC<{
           color: "#e5dec9",
           fontSize: 14,
           fontWeight: 600,
+          fontFamily: `${jakarta}, sans-serif`,
           marginTop: 2,
           letterSpacing: 0.9,
         }}

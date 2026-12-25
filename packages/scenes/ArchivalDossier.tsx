@@ -10,7 +10,7 @@ import {
   LightShafts,
   PhotoPlate,
   SourceBadge,
-} from "@cosmos-motion/core";
+} from "../core";
 
 export const ArchivalDossier: React.FC<{
   title: string;

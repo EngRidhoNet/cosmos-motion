@@ -11,7 +11,7 @@ export const CharacterReferenceSheet: React.FC<{
       style={{
         backgroundColor: "#0c121c",
         padding: 48,
-        fontFamily: "serif",
+        fontFamily: "sans-serif",
       }}
     >
       <div

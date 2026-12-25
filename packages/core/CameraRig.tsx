@@ -1,11 +1,12 @@
 import React from "react";
-import { AbsoluteFill, Easing, interpolate, useCurrentFrame } from "remotion";
+import { AbsoluteFill, Easing, interpolate, useCurrentFrame, useVideoConfig } from "remotion";
+import { track } from "../cinema/motion";
 
 /* =========================================================================
  * COSMOS MOTION — CAMERA RIG & CINEMATOGRAPHY PRIMITIVES
  *  - CinemaCam    : Eased dolly / pan / crane / pushDiag + handheld micro-sway
  *  - PhotoPlate   : Archival photo with grade, Ken Burns, depth blur, vignette
- *  - Boil         : Hand-drawn 10fps SVG boiling line displacement
+ *  - Boil         : Hand-drawn line texture that breathes continuously
  *  - Dust         : Drifting dust/frost motes with secondary motion
  *  - LightShafts  : Volumetric window/spotlight rays with organic flicker
  *  - GroundShadow : Soft contact shadow so actors sit on the floor
@@ -38,14 +39,7 @@ export function gesture(
     ? (keysOrFrames as number[]).map((f, i) => [f, values[i] ?? values[values.length - 1]])
     : (keysOrFrames as Array<[number, number]>);
 
-  if (keys.length === 0) return 0;
-  if (frame <= keys[0][0]) return keys[0][1];
-  for (let i = 0; i < keys.length - 1; i++) {
-    const [f0, v0] = keys[i];
-    const [f1, v1] = keys[i + 1];
-    if (frame <= f1) return ease(frame, f0, f1, v0, v1);
-  }
-  return keys[keys.length - 1][1];
+  return track(frame, keys);
 }
 
 export type CamMove =
@@ -332,6 +326,11 @@ export const ArchiveCredit: React.FC<{
   );
 };
 
+/**
+ * Hand-drawn line texture. The displacement pattern is fixed and only its
+ * amount breathes, slowly and continuously. (It used to swap noise seeds every
+ * three frames, which shook the whole picture at 10 fps.)
+ */
 export const Boil: React.FC<{
   id?: string;
   children: React.ReactNode;
@@ -340,25 +339,19 @@ export const Boil: React.FC<{
   style?: React.CSSProperties;
 }> = ({ id: customId, children, strength, intensity, style }) => {
   const frame = useCurrentFrame();
-  const seed = Math.floor(frame / 3) % 7;
-  const scaleVal = strength ?? (intensity !== undefined ? intensity * 1.8 : 2.2);
-  const filterId = `${customId || "boil"}-${seed}`;
+  const { fps } = useVideoConfig();
+  const base = strength ?? (intensity !== undefined ? intensity * 1.8 : 2.2);
+  const filterId = customId || "boil";
   return (
     <AbsoluteFill style={{ filter: `url(#${filterId})`, ...style }}>
       <svg width="0" height="0" style={{ position: "absolute" }}>
         <defs>
           <filter id={filterId} x="-5%" y="-5%" width="110%" height="110%">
-            <feTurbulence
-              type="fractalNoise"
-              baseFrequency="0.018 0.022"
-              numOctaves="2"
-              seed={seed + 3}
-              result="n"
-            />
+            <feTurbulence type="fractalNoise" baseFrequency="0.018 0.022" numOctaves="2" seed={3} result="n" />
             <feDisplacementMap
               in="SourceGraphic"
               in2="n"
-              scale={scaleVal}
+              scale={base * (1 + 0.35 * Math.sin((frame / fps) * 1.3))}
               xChannelSelector="R"
               yChannelSelector="G"
             />
